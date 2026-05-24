@@ -2,3 +2,5 @@ __pycache__/
 *.pyc
 dados/*.csv
 graficos/*.png
+streamlit_stdout.log
+streamlit_stderr.log

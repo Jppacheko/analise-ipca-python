@@ -153,17 +153,58 @@ def plotar_media_anual(medias_anuais: pd.DataFrame) -> None:
 
 
 def plotar_comparacao_distribuicoes(dataframe: pd.DataFrame, dataframe_pos_real: pd.DataFrame) -> None:
-    """Compara a distribuição da série completa com o recorte após o Plano Real."""
-    figura, eixo = plt.subplots(figsize=(8, 4.8))
-    eixo.boxplot(
-        [dataframe["IPCA"], dataframe_pos_real["IPCA"]],
-        tick_labels=["Série completa", "Após o Plano Real"],
-        patch_artist=True,
-        boxprops={"facecolor": "#93c5fd", "color": "#1d4ed8"},
-        medianprops={"color": "#dc2626", "linewidth": 2},
+    """Substitui a comparação por uma linha temporal focada na mudança histórica."""
+    dataframe_grafico = dataframe.copy()
+    dataframe_grafico["media_movel_12_meses"] = dataframe_grafico["IPCA"].rolling(12).mean()
+
+    figura, eixo = plt.subplots(figsize=(14, 6))
+    eixo.plot(
+        dataframe_grafico["Data"],
+        dataframe_grafico["IPCA"],
+        color="#2563eb",
+        linewidth=2.0,
+        alpha=0.65,
+        label="IPCA mensal",
     )
-    eixo.set_title("Comparação entre a série completa e o período após o Plano Real")
-    eixo.set_ylabel("Inflação mensal (%)")
+    eixo.plot(
+        dataframe_grafico["Data"],
+        dataframe_grafico["media_movel_12_meses"],
+        color="#dc2626",
+        linewidth=2.4,
+        label="Média móvel de 12 meses",
+    )
+    eixo.axvline(
+        x=PLANO_REAL_INICIO,
+        color="#0f172a",
+        linestyle="--",
+        linewidth=1.8,
+        label="Plano Real",
+    )
+    eixo.annotate(
+        "Plano Real (jul/1994)",
+        xy=(PLANO_REAL_INICIO, dataframe_pos_real["IPCA"].max()),
+        xytext=(pd.Timestamp("1998-01-01"), dataframe["IPCA"].max() * 0.82),
+        arrowprops={"arrowstyle": "->", "color": "#0f172a", "linewidth": 1.2},
+        fontsize=10,
+        color="#0f172a",
+        bbox={"facecolor": "#ffffff", "edgecolor": "#cbd5e1", "alpha": 0.9, "boxstyle": "round,pad=0.3"},
+    )
+    eixo.text(
+        0.98,
+        0.95,
+        "A queda da volatilidade após 1994\nreflete a estabilização econômica.",
+        transform=eixo.transAxes,
+        ha="right",
+        va="top",
+        fontsize=10,
+        color="#334155",
+        bbox={"facecolor": "#ffffff", "edgecolor": "#cbd5e1", "alpha": 0.9, "boxstyle": "round,pad=0.35"},
+    )
+    eixo.set_title("Evolução da Inflação Mensal (IPCA) no Brasil", fontsize=16, pad=12)
+    eixo.set_xlabel("Tempo", fontsize=12)
+    eixo.set_ylabel("Inflação mensal (%)", fontsize=12)
+    eixo.grid(True, linestyle="--", alpha=0.35)
+    eixo.legend(frameon=False)
     figura.tight_layout()
     st.pyplot(figura)
     plt.close(figura)

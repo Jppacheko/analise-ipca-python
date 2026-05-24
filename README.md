@@ -39,6 +39,9 @@ python main.py
 streamlit run dashboard.py
 ```
 
+Se o preview da IDE perder a conexão, abra o painel diretamente no navegador em `http://localhost:8501`.
+O projeto inclui configuração local do Streamlit para reduzir reinicializações automáticas no Windows.
+
 ## Funcionamento do sistema
 Ao executar o projeto, o script principal:
 
