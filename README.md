@@ -67,9 +67,9 @@ Para uma apresentação mais completa, o projeto pode ser demonstrado de duas fo
 - `python main.py`: mostra a análise textual no terminal e regenera os arquivos do projeto;
 - `streamlit run dashboard.py`: abre o painel interativo para uma visualização mais bonita e intuitiva.
 
-O repositório também mantém os arquivos gerados em `dados/` e `graficos/`, o que facilita a entrega acadêmica e a conferência dos resultados.
-
 ## Arquivos gerados
+Os arquivos abaixo são gerados localmente pela execução do projeto e não precisam ser versionados no repositório:
+
 - `dados/dados_ipca.csv`: base tratada com as colunas `Data`, `Codigo_Periodo`, `Periodo`, `IPCA`, `Ano` e `Mes`.
 - `graficos/evolucao_ipca.png`: gráfico de linha com a evolução histórica do IPCA mensal.
 - `graficos/media_anual.png`: gráfico de barras com a média anual do IPCA mensal.
